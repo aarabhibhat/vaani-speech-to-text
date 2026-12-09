@@ -255,33 +255,42 @@ async def transcribe_live(websocket: WebSocket):
 
             audio = message.get("bytes")
 
+            logger.info(
+                "Received audio chunk: %d bytes",
+                len(audio) if audio else 0
+            )
+
             if not audio:
                 continue
-
-            logger.info("Received audio chunk: %d bytes", len(audio))
 
             try:
                 result = await asyncio.to_thread(
                     transcribe_audio, audio, language
                 )
 
-                logger.info("Transcription result: %s", result.get("text"))
+                logger.info(
+                    "Transcription result: %s",
+                    result.get("text")
+                )
 
                 await websocket.send_json({
                     "type": "transcript",
                     **result
                 })
 
+            except WebSocketDisconnect:
+                raise
+
             except Exception:
                 logger.exception("Live audio transcription failed")
 
-                await websocket.send_json({
-                    "type": "error",
-                    "message": "Audio transcription failed. Please try again."
-                })
+                try:
+                    await websocket.send_json({
+                        "type": "error",
+                        "message": "Audio transcription failed. Check server logs."
+                    })
+                except WebSocketDisconnect:
+                    raise
 
     except WebSocketDisconnect:
         logger.info("Live transcription client disconnected")
-
-    except Exception:
-        logger.exception("Unexpected error in live transcription")
