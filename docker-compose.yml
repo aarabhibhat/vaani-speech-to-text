@@ -1,0 +1,19 @@
+services:
+  vaani:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /data/transcriptions.db
+      FASTER_WHISPER_MODEL: ${FASTER_WHISPER_MODEL:-small}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      TRANSCRIPTION_LANGUAGE: ${TRANSCRIPTION_LANGUAGE:-auto}
+    volumes:
+      - vaani-data:/data
+      - whisper-models:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  vaani-data:
+  whisper-models:

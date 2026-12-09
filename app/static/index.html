@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="description" content="Private, real-time multilingual speech transcription powered by open-source Whisper." />
+    <title>Vaani — Live transcription</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Vaani home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span>vaani<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="private-badge"><span class="lock-icon" aria-hidden="true">◆</span> Private &amp; self-hosted</span>
+        <span class="avatar" aria-label="Your workspace">V</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace">
+        <div class="page-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WORKSPACE</div>
+          <h1>Words, as they<br /><span>come to you.</span></h1>
+          <p>Speak naturally. Switch languages mid-sentence.<br class="desktop-break" /> Your words appear here, as you say them.</p>
+        </div>
+
+        <section class="recorder-card" aria-labelledby="recorder-heading">
+          <div class="recorder-top">
+            <div class="recorder-title">
+              <span class="live-icon" aria-hidden="true"><span></span></span>
+              <div><h2 id="recorder-heading">Live transcription</h2><p id="recorder-status">Ready when you are</p></div>
+            </div>
+            <label class="language-picker">
+              <span class="sr-only">Transcription language</span>
+              <select id="language-select" aria-label="Transcription language">
+                <option value="auto">Auto-detect</option>
+                <option value="hi">Hindi</option>
+                <option value="en">English</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+          </div>
+          <div class="recorder-body">
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <p class="recording-hint" id="recording-hint">Press the button and start speaking</p>
+            <button class="record-button" id="record-button" type="button" aria-label="Start recording">
+              <span class="mic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            </button>
+            <p class="record-button-label" id="record-button-label">Start speaking</p>
+          </div>
+          <div class="transcript-wrap">
+            <div class="transcript-label"><span>YOUR TRANSCRIPT</span><span class="autosave"><span class="autosave-dot"></span> Saved when you choose</span></div>
+            <div class="transcript-text" id="live-transcript" aria-live="polite" aria-label="Live transcript">
+              <span class="transcript-placeholder">Your transcript will appear here…</span>
+            </div>
+            <div class="transcript-actions">
+              <span class="word-count" id="word-count">0 words</span>
+              <div class="transcript-buttons">
+                <button class="text-button" id="copy-button" type="button" disabled><svg viewBox="0 0 20 20" fill="none"><rect x="7" y="7" width="9" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7V5.5A1.5 1.5 0 0 0 10.5 4h-5A1.5 1.5 0 0 0 4 5.5v7A1.5 1.5 0 0 0 5.5 14H7" stroke="currentColor" stroke-width="1.5"/></svg>Copy</button>
+                <button class="save-button" id="save-button" type="button" disabled><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v2.5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Save transcript</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="history-section" aria-labelledby="history-heading">
+          <div class="history-heading">
+            <div><h2 id="history-heading">Recent transcripts <span class="history-count" id="history-count">0</span></h2><p>Your conversations, all in one place.</p></div>
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input id="search-input" type="search" placeholder="Search transcripts" aria-label="Search transcripts" />
+              <kbd>⌘ K</kbd>
+            </label>
+          </div>
+          <div class="history-list" id="history-list" aria-live="polite"></div>
+        </section>
+        <footer class="footer"><span>Made for every language you speak.</span><span>Powered by open-source Whisper <span class="footer-sparkle">✳</span></span></footer>
+      </section>
+
+      <aside class="side-note">
+        <div class="note-illustration" aria-hidden="true">
+          <span class="note-orbit orbit-one"></span><span class="note-orbit orbit-two"></span>
+          <span class="note-center"><span class="note-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="note-spark spark-one">✳</span><span class="note-spark spark-two">✦</span><span class="note-spark spark-three">✧</span>
+        </div>
+        <p class="note-kicker">A LITTLE REMINDER</p>
+        <h2>Think in one<br />language.<br /><span>Speak in another.</span></h2>
+        <p class="note-copy">Vaani understands both.<br />No switching required.</p>
+        <div class="language-chips"><span>हिंदी</span><span class="chip-dot">·</span><span>English</span><span class="chip-plus">+</span></div>
+        <div class="note-divider"></div>
+        <p class="note-footer"><span class="privacy-check">✓</span> Your voice stays yours.<br /><span class="note-footer-indent">Nothing is stored until you save.</span></p>
+      </aside>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="edit-dialog" id="edit-dialog">
+      <form method="dialog" id="edit-form">
+        <div class="dialog-heading"><div><p class="eyebrow">TRANSCRIPT HISTORY</p><h2>Edit transcript</h2></div><button class="dialog-close" value="cancel" aria-label="Close dialog">×</button></div>
+        <label for="edit-title">Title</label><input id="edit-title" name="title" maxlength="120" required />
+        <label for="edit-text">Transcript</label><textarea id="edit-text" name="text" rows="8" maxlength="50000" required></textarea>
+        <div class="dialog-actions"><button class="text-button" value="cancel">Cancel</button><button class="save-button" id="edit-save" value="default">Save changes</button></div>
+      </form>
+    </dialog>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
